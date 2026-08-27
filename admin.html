@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fafafc">
+<title>Панель — «Свеча»</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Cpath d='M43 23a15 15 0 1 0 0 18' stroke='%23fff' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter — подстановка вместо SF Pro на не-Apple системах (так предписывает референс стиля) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="admin.css?v=6">
+</head>
+<body>
+
+<a class="skip" href="#work">К содержимому</a>
+
+<!-- ── вход ───────────────────────────────────────────────────────── -->
+<section class="gate" data-gate hidden>
+  <div class="gate-in">
+    <p class="gate-eyebrow">Свеча · пр-т Машерова, 96</p>
+    <h1>Панель</h1>
+    <p class="gate-sub">Записи и настройки страницы</p>
+
+    <form data-login-form novalidate>
+      <div class="field">
+        <label for="a-email">Почта</label>
+        <input class="input" id="a-email" type="email" autocomplete="username" placeholder="admin@svecha.by">
+      </div>
+      <div class="field">
+        <label for="a-pass">Пароль</label>
+        <input class="input" id="a-pass" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="note" data-login-error hidden></p>
+      <button class="pill pill-blue" type="submit" data-login-submit>Войти</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── рабочая часть ──────────────────────────────────────────────── -->
+<div data-app hidden>
+
+  <p class="ribbon" data-demo hidden>
+    Demo-режим: ключи <code>supabaseUrl</code> и <code>supabaseAnonKey</code> в <code>config.js</code> пустые —
+    записи и настройки лежат в этом браузере. <a href="#" data-demo-help>Как включить базу</a>
+  </p>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a class="nav-brand" href="index.html">Свеча</a>
+      <nav class="tabs" aria-label="Разделы панели">
+        <button class="tab" type="button" data-view="bookings" aria-current="page">Записи</button>
+        <button class="tab" type="button" data-view="texts">Тексты</button>
+        <button class="tab" type="button" data-view="photos">Фото</button>
+        <button class="tab" type="button" data-view="settings">Настройки</button>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-user" data-user></span>
+        <button class="btn-plain" type="button" data-signout>Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="work" id="work">
+
+    <!-- ── записи ── -->
+    <section data-panel="bookings">
+
+      <div class="band band-paper">
+        <div class="band-in page-head">
+          <p class="eyebrow">пр-т Машерова, 96 · ежедневно 9:00–23:00</p>
+          <h1>Записи</h1>
+          <p class="lede">Заявки с сайта и брони по телефону. Подтверждайте, переносите, отмечайте, кто дошёл.</p>
+          <div class="head-actions">
+            <button class="pill pill-blue" type="button" data-new-booking>Добавить запись</button>
+            <button class="pill pill-ghost" type="button" data-refresh>Обновить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band-in">
+          <div class="stats" data-stats></div>
+
+          <p class="banner" data-closed-banner hidden></p>
+
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Фильтр по статусу">
+              <button type="button" data-filter="all" aria-pressed="true">Все</button>
+              <button type="button" data-filter="new" aria-pressed="false">Новые</button>
+              <button type="button" data-filter="confirmed" aria-pressed="false">Подтверждённые</button>
+              <button type="button" data-filter="done" aria-pressed="false">Пришли</button>
+              <button type="button" data-filter="declined" aria-pressed="false">Отклонённые</button>
+            </div>
+
+            <label class="search">
+              <span class="sr">Поиск по имени или телефону</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input type="search" data-search placeholder="Имя или телефон">
+            </label>
+
+            <label class="switch">
+              <input type="checkbox" data-upcoming checked>
+              <i aria-hidden="true"></i>
+              Только предстоящие
+            </label>
+          </div>
+
+          <p class="count">
+            <span data-count></span>
+            <button class="arrow" type="button" data-clear hidden>Очистить демо-записи</button>
+          </p>
+          <p class="note" data-board-error hidden></p>
+
+          <div class="card" data-list hidden>
+            <div class="row row-head" aria-hidden="true">
+              <span>Когда</span><span>Гость</span><span>Повод</span><span>Гостей</span><span>Статус</span><span></span>
+            </div>
+            <ul class="rows" data-rows></ul>
+          </div>
+
+          <div class="card skeleton" data-loading hidden><div></div><div></div><div></div></div>
+
+          <div class="empty" data-empty hidden>
+            <h2 data-empty-title>Пока пусто</h2>
+            <p data-empty-text>Заявки с сайта появятся здесь сразу после отправки формы.</p>
+            <button class="pill pill-quiet pill-sm" type="button" data-seed hidden>Показать демо-записи</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── настройки ── -->
+    <section data-panel="settings" hidden>
+
+      <div class="band band-paper">
+        <div class="band-in page-head">
+          <p class="eyebrow">Свеча · единственная страница</p>
+          <h1>Настройки</h1>
+          <p class="lede">Здесь только то, что вправду меняет форму брони на сайте. Сохранили — гость видит новое.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band-in">
+          <form class="setup" data-settings-form novalidate>
+
+            <section class="card setup-card">
+              <h2>Приём заявок</h2>
+              <p class="setup-note">Выключите на время банкета или отпуска: форма на сайте перестанет отправлять заявки и покажет ваш текст с телефоном. Бронь из панели проходит всегда.</p>
+              <label class="switch switch-lead">
+                <input type="checkbox" id="st-accepts">
+                <i aria-hidden="true"></i>
+                <span data-accepts-label>Принимаем заявки с сайта</span>
+              </label>
+              <div class="field">
+                <label for="st-message">Что увидит гость, когда приём выключен</label>
+                <textarea class="area" id="st-message" rows="2"></textarea>
+              </div>
+            </section>
+
+            <section class="card setup-card">
+              <h2>Окно посадки</h2>
+              <p class="setup-note">Из него строится список времени в форме брони. Кухня работает 9:00–23:00, последняя посадка обычно в 22:30.</p>
+              <div class="setup-grid">
+                <div class="field">
+                  <label for="st-from">Первая посадка</label>
+                  <input class="input" id="st-from" type="time" step="900" required>
+                </div>
+                <div class="field">
+                  <label for="st-to">Последняя посадка</label>
+                  <input class="input" id="st-to" type="time" step="900" required>
+                </div>
+                <div class="field">
+                  <label for="st-step">Шаг</label>
+                  <select class="select" id="st-step">
+                    <option value="15">15 минут</option>
+                    <option value="30">30 минут</option>
+                    <option value="60">час</option>
+                  </select>
+                </div>
+              </div>
+              <p class="setup-out" data-slots-preview></p>
+            </section>
+
+            <section class="card setup-card">
+              <h2>Сколько гостей</h2>
+              <p class="setup-note">Максимум, который гость выбирает сам. Всё, что больше, форма предлагает как «зал целиком» — такие компании вы всё равно подтверждаете голосом.</p>
+              <div class="setup-grid">
+                <div class="field">
+                  <label for="st-guests">Максимум онлайн</label>
+                  <input class="input" id="st-guests" type="number" min="1" max="40" step="1" required>
+                </div>
+              </div>
+            </section>
+
+            <section class="card setup-card">
+              <h2>Закрытые дни</h2>
+              <p class="setup-note">Даты, на которые сайт не принимает бронь: корпоратив, ремонт, выходной. Гость выберет такой день — форма попросит другой.</p>
+              <div class="date-add">
+                <label class="sr" for="st-closed">Дата</label>
+                <input class="input" id="st-closed" type="date">
+                <button class="pill pill-quiet pill-sm" type="button" data-add-date>Закрыть день</button>
+              </div>
+              <ul class="chips" data-closed-list></ul>
+              <p class="setup-out" data-closed-empty hidden>Все дни открыты.</p>
+            </section>
+
+            <section class="card setup-card setup-read">
+              <h2>Контакты и адрес</h2>
+              <p class="setup-note">Живут в <code>config.js</code> и в разметке страницы: телефон стоит в шапке, в подвале и в сводке заявки. Панель их не трогает намеренно — номер меняется всюду сразу, а не в одном месте.</p>
+              <dl class="read-rows">
+                <div><dt>Телефон</dt><dd data-cfg-phone></dd></div>
+                <div><dt>Адрес</dt><dd>Брест, пр-т Машерова, 96</dd></div>
+                <div><dt>Часы</dt><dd>Ежедневно 9:00–23:00, доставка до 21:45</dd></div>
+                <div><dt>Хранилище</dt><dd data-cfg-mode></dd></div>
+              </dl>
+            </section>
+
+            <p class="note" data-settings-error hidden></p>
+
+            <div class="setup-foot">
+              <button class="pill pill-blue" type="submit" data-settings-save disabled>Сохранить</button>
+              <button class="pill pill-ghost" type="button" data-settings-reset disabled>Отменить правки</button>
+              <span class="saved" data-saved hidden>Сохранено</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── тексты ── -->
+    <section data-panel="texts" hidden>
+
+      <div class="band band-paper">
+        <div class="band-in page-head">
+          <p class="eyebrow">Содержание страницы</p>
+          <h1>Тексты</h1>
+          <p class="lede">Заголовки, описания, состав и цены блюд. Ссылки, телефон и адрес остаются в разметке — там они стоят в нескольких местах сразу.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band-in">
+          <p class="note" data-content-error hidden></p>
+          <div data-texts></div>
+          <div class="setup-foot">
+            <button class="pill pill-blue" type="button" data-content-save disabled>Сохранить</button>
+            <button class="pill pill-ghost" type="button" data-content-reset disabled>Отменить правки</button>
+            <button class="arrow" type="button" data-content-export>Скачать content.json</button>
+            <span class="saved" data-content-saved hidden>Сохранено</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── фото ── -->
+    <section data-panel="photos" hidden>
+
+      <div class="band band-paper">
+        <div class="band-in page-head">
+          <p class="eyebrow">Снимки страницы</p>
+          <h1>Фото</h1>
+          <p class="lede">Замена подгоняет кадр под размер места и сжимает его — страница не потяжелеет. Правила съёмки блюд лежат в <code>assets/menu/README.md</code>.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band-in">
+          <p class="note" data-photo-error hidden></p>
+          <div class="photos" data-photos></div>
+          <div class="setup-foot">
+            <button class="pill pill-blue" type="button" data-content-save disabled>Сохранить</button>
+            <button class="pill pill-ghost" type="button" data-content-reset disabled>Отменить правки</button>
+            <span class="saved" data-content-saved hidden>Сохранено</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── лист: запись ──────────────────────────────────────────────── -->
+<div class="sheet" data-sheet="booking" hidden>
+  <form class="sheet-card" data-booking-form novalidate>
+    <h2 data-booking-title>Новая запись</h2>
+    <p data-booking-sub>Бронь по телефону: заводите её здесь, чтобы стол не ушёл дважды.</p>
+
+    <div class="sheet-grid">
+      <div class="field">
+        <label for="nb-date">Дата</label>
+        <input class="input" id="nb-date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="nb-time">Время</label>
+        <select class="select" id="nb-time" data-time-slots></select>
+      </div>
+      <div class="field">
+        <label for="nb-name">Имя гостя</label>
+        <input class="input" id="nb-name" type="text" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="nb-phone">Телефон</label>
+        <input class="input" id="nb-phone" type="tel" autocomplete="off" placeholder="+375 __ ___-__-__" required>
+      </div>
+      <div class="field">
+        <label for="nb-guests">Гостей</label>
+        <select class="select" id="nb-guests" data-guest-slots></select>
+      </div>
+      <div class="field">
+        <label for="nb-occasion">Повод</label>
+        <select class="select" id="nb-occasion">
+          <option value="">Просто посидеть</option>
+          <option value="birthday">День рождения</option>
+          <option value="date">Свидание, столик при свечах</option>
+          <option value="company">Компанией, изолированный зал</option>
+          <option value="quest">Квест «Пропавшая картина»</option>
+          <option value="workshop">Мастер-класс по свечам</option>
+        </select>
+      </div>
+      <div class="field wide" data-status-field hidden>
+        <label for="nb-status">Статус</label>
+        <select class="select" id="nb-status">
+          <option value="new">Новая</option>
+          <option value="confirmed">Подтверждена</option>
+          <option value="done">Пришли</option>
+          <option value="declined">Отклонена</option>
+        </select>
+      </div>
+      <div class="field wide">
+        <label for="nb-comment">Просьбы гостя</label>
+        <textarea class="area" id="nb-comment" placeholder="Детский стул, тихий столик, свечи на стол…"></textarea>
+      </div>
+    </div>
+
+    <p class="note" data-booking-error hidden></p>
+
+    <div class="sheet-foot">
+      <button class="pill pill-blue" type="submit" data-booking-save>Сохранить</button>
+      <button class="pill pill-ghost" type="button" data-sheet-close>Отмена</button>
+      <button class="arrow danger grow" type="button" data-booking-delete hidden>Удалить запись</button>
+    </div>
+  </form>
+</div>
+
+<script src="config.js?v=2"></script>
+<script src="store.js?v=4"></script>
+<script src="content-map.js?v=1"></script>
+<script src="admin.js?v=5"></script>
+</body>
+</html>

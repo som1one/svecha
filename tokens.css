@@ -1,0 +1,54 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-dawn: #F6EFE2;
+  --primitive-color-night: #221811;
+  --primitive-color-ink: #2A211B;
+  --primitive-color-ink-soft: #6A5847;
+  --primitive-color-cream: #F3E7D2;
+  --primitive-color-cream-soft: #BCA57F;
+  --primitive-color-flame: #E89A3C;
+  --primitive-color-flame-hot: #F6C560;
+  --primitive-color-ember: #B4642A;
+  --primitive-color-ember-deep: #9C5222;
+  --primitive-font-display: 'Prata', Georgia, serif;
+  --primitive-font-body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --primitive-font-hand: 'Caveat', cursive;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-background: #F6EFE2;
+  --color-foreground: #2A211B;
+  --color-foreground-soft: #6A5847;
+  --color-accent: #B4642A;
+  --color-primary: #9C5222;
+  --color-primary-foreground: #F6EFE2;
+  --color-flame: #E89A3C;
+  --color-flame-hot: #F6C560;
+  --color-ring: #B4642A;
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-bg: #9C5222;
+  --button-fg: #F6EFE2;
+  --link-color: #2A211B;
+  --link-underline: #B4642A;
+  --link-hover-color: #9C5222;
+  --time-mark-color: #B4642A;
+  --halo-glow: #F6C560;
+}
+
+/* === DARK MODE === */
+.dark {
+  --color-background: #221811;
+  --color-foreground: #F3E7D2;
+  --color-foreground-soft: #BCA57F;
+  --color-accent: #F6C560;
+  --color-primary: #E89A3C;
+  --color-primary-foreground: #221811;
+  --color-ring: #E89A3C;
+}

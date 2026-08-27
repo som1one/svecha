@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свеча — семейное кафе-музей в Бресте · Машерова, 96</title>
+<meta name="description" content="Завтраки целый день, свои десерты, музей свечей и подсвечников, квест в сундуке и вечера при свечах. Ежедневно 9:00–23:00 · Брест, пр-т Машерова, 96.">
+<meta property="og:title" content="Свеча — семейное кафе-музей в Бресте">
+<meta property="og:description" content="Завтраки целый день, кофе Manufactura, свои десерты. Музей свечей, квест в сундуке, вечера при свечах. Ежедневно 9:00–23:00, пр-т Машерова, 96.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="theme-color" content="#F6EFE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221811" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c5 8 9 12 9 18a9 9 0 1 1-18 0c0-6 4-10 9-18Z' fill='%23E89A3C'/%3E%3Crect x='29' y='34' width='6' height='6' rx='2' fill='%234A3420'/%3E%3Cpath d='M20 40q12-5 24 0l-2 20q-10 4-20 0Z' fill='%23E9D2A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css?v=16">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Свеча",
+  "alternateName": "Семейное кафе-музей «Свеча»",
+  "address": {"@type": "PostalAddress", "streetAddress": "пр-т Машерова, 96", "addressLocality": "Брест", "addressCountry": "BY"},
+  "telephone": "+375298291291",
+  "openingHours": "Mo-Su 09:00-23:00",
+  "servesCuisine": ["европейская", "домашняя"],
+  "sameAs": ["https://www.instagram.com/svecha.brest/", "https://yandex.by/maps/org/svecha/222692517628/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Можно с животными?", "acceptedAnswer": {"@type": "Answer", "text": "Да, со всеми."}},
+    {"@type": "Question", "name": "А с детьми?", "acceptedAnswer": {"@type": "Answer", "text": "Детская комната, детский санузел, детское меню, детские стулья."}},
+    {"@type": "Question", "name": "Как забронировать зал под компанию?", "acceptedAnswer": {"@type": "Answer", "text": "Позвонить: +375 29 829-12-91. Изолированный зал бронируется целиком под вашу компанию."}},
+    {"@type": "Question", "name": "Сколько стоит квест?", "acceptedAnswer": {"@type": "Answer", "text": "50 рублей на всю компанию до 8 человек, детективная игра «Пропавшая картина»."}},
+    {"@type": "Question", "name": "Есть доставка?", "acceptedAnswer": {"@type": "Answer", "text": "just-eat.by и Яндекс.Еда, ежедневно до 21:45."}},
+    {"@type": "Question", "name": "Как попасть на мастер-класс?", "acceptedAnswer": {"@type": "Answer", "text": "Написать в директ @svecha.brest — день и время выбираете сами."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">Свеча<span class="brand-sub">кафе-музей · Брест</span></a>
+  <nav class="topbar-nav" aria-label="Контакты">
+    <a class="topbar-tel" href="tel:+375298291291">+375 29 829-12-91</a>
+    <a class="topbar-ig" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<!-- Свеча-рассказчик: PNG-слои (провенанс — assets/*.png.json), сгорание — translateY в статичном окне -->
+<div class="candle-stage" aria-hidden="true">
+  <div class="candle-wrap" data-candle>
+    <div class="flame-rig" data-flame-rig>
+      <div class="halo" data-halo></div>
+      <div class="flame-sway" data-flame-sway>
+        <div class="flame-frames" data-flame-frames>
+          <img class="flame-img flame-frame-a" data-flame-a src="assets/flame-a.png?v=17" alt="" width="474" height="268">
+          <img class="flame-img flame-frame-b" data-flame-b src="assets/flame-b.png?v=17" alt="" width="474" height="267">
+          <img class="flame-img flame-frame-c" data-flame-c src="assets/flame-c.png?v=17" alt="" width="474" height="267">
+        </div>
+      </div>
+    </div>
+    <div class="candle-window">
+      <img class="candle-body" data-candle-body src="assets/candle-body.png?v=4" alt="" width="414" height="1036">
+    </div>
+    <div class="candle-ground candle-ground-day"></div>
+    <div class="candle-ground candle-ground-night"></div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ══ Акт I · День ══ -->
+
+  <section class="hero" data-scene="hero">
+    <h1 data-motion-text="words">Кофе, завтраки и&nbsp;вечер при&nbsp;свечах</h1>
+    <div class="hero-foot" data-hero-foot>
+      <p class="lede">Семейное кафе-музей в Бресте. Завтраки целый день от&nbsp;14&nbsp;р, свои десерты, кофе Manufactura.</p>
+      <div class="cta-row">
+        <button class="btn" type="button" data-booking-open>Забронировать столик</button>
+        <a class="cta-tel" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>
+      </div>
+      <p class="hours-line">Ежедневно 9:00–23:00 · пр-т Машерова, 96</p>
+      <p class="scroll-cue">Долистайте до вечера<svg class="hint" width="16" height="24" viewBox="0 0 16 24" aria-hidden="true"><path d="M2 13l6 7 6-7M2 3l6 7 6-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    </div>
+  </section>
+
+  <section class="scene scene-left" data-scene="breakfast">
+    <div class="scene-body" data-reveal>
+      <p class="when">с 9:00</p>
+      <h2 data-motion-text="words">Завтрак не заканчивается в&nbsp;полдень</h2>
+      <p>Скрэмблы, каши, крок-мадам — целый день, от&nbsp;14&nbsp;рублей. Кофе Manufactura (капучино 5–7&nbsp;р) — с первым завтраком и с вечерним тоже.</p>
+      <p class="aside">Готовим с нуля — на неспешный завтрак закладывайте время.</p>
+    </div>
+  </section>
+
+  <section class="scene scene-right" data-scene="vitrina">
+    <div class="scene-body" data-reveal>
+      <p class="when">к 11:00</p>
+      <h2 data-motion-text="words">Десерты всегда свои</h2>
+      <p>Творожные колечки, ягодянки, эклеры, шу, меренговый рулет, тёплые синнабоны — испечены утром в&nbsp;своей кондитерской.</p>
+    </div>
+  </section>
+
+  <section class="scene scene-left" data-scene="museum">
+    <div class="scene-body" data-reveal>
+      <p class="when">в обед</p>
+      <h2 data-motion-text="words">Пока варится кофе — оглянитесь</h2>
+      <p>Коллекции свечей и подсвечников: у каждого экспоната своя история, и собрание пополняется. Дневной свет — время их рассматривать.</p>
+      <div class="exhibits" aria-hidden="true">
+        <img data-exhibit src="assets/exhibit-tall.png" alt="" width="1024" height="1536">
+        <img data-exhibit src="assets/exhibit-candelabra.png" alt="" width="1024" height="1536">
+        <img data-exhibit src="assets/exhibit-chamber.png" alt="" width="1024" height="1024">
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene-right" data-scene="quest">
+    <div class="scene-body" data-reveal>
+      <p class="when">после 15:00</p>
+      <h2 data-motion-text="words">На стол приносят сундук. Дальше — сами</h2>
+      <p>Детективная игра «Пропавшая картина»: загадки, замки, тайники. 50&nbsp;рублей на всю компанию — до&nbsp;8&nbsp;человек. Такого в&nbsp;Бресте больше нет.</p>
+    </div>
+  </section>
+
+  <section class="scene scene-left" data-scene="workshop">
+    <div class="scene-body" data-reveal>
+      <p class="when">к 17:00</p>
+      <h2 data-motion-text="words">Сделайте свою свечу — вечером она пригодится</h2>
+      <p>Мастера учат лить свечи в разных техниках и рассказывают их историю. День и время выбираете сами — <a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">запись в&nbsp;директ</a>.</p>
+    </div>
+  </section>
+
+  <!-- ══ Перелом · Закат ══ -->
+
+  <section class="dusk dusk-early" data-scene="dusk-1">
+    <p class="hand-line" data-motion-text="line">Тем временем за окном темнеет…</p>
+  </section>
+
+  <section class="dusk dusk-late" data-scene="dusk-2">
+    <p class="hand-line" data-motion-text="line">На Советской фонарщик уже зажёг фонари.<br>Теперь наша очередь…</p>
+  </section>
+
+  <div id="ignition" data-ignition></div>
+
+  <!-- ══ Акт II · Вечер ══ -->
+
+  <div class="act-dark dark" data-burn-track>
+
+    <section class="evening" data-scene="meetings" data-evening>
+      <div class="evening-body">
+        <p class="when">после 19:00</p>
+        <h2>Сто квадратных метров тёплого света</h2>
+        <p>Девчачьи посиделки по четвергам, игротеки, дни рождения и девичники — под компанию бронируется изолированный зал.</p>
+      </div>
+    </section>
+
+    <section class="evening" data-scene="together" data-evening>
+      <div class="evening-body">
+        <p class="when">к 21:00</p>
+        <h2>Скажите, что повод особенный</h2>
+        <p>Столик при свечах для двоих.</p>
+      </div>
+    </section>
+
+    <section class="evening ritual" data-scene="ritual" data-evening>
+      <div class="evening-body">
+        <img class="lamplighter" src="assets/lamplighter.png" alt="" width="1024" height="1536" loading="lazy">
+        <h2 id="wish-line">Город зажигает фонари — мы&nbsp;зажигаем свечи</h2>
+        <p>Каждый вечер на Советской фонарщик вручную зажигает керосиновые фонари — по нему сверяют часы, а пуговица приносит удачу. С заката свечи горят и у нас на Машерова. Говорят, у живого пламени можно загадать желание.</p>
+      </div>
+    </section>
+
+    <section class="evening final" data-scene="contacts" data-evening>
+      <div class="evening-body">
+        <p class="when">23:00</p>
+        <h2>Свеча догорела — приходите, зажжём новую</h2>
+        <a class="tel-big" href="tel:+375298291291">+375 29 829-12-91</a>
+        <div class="cta-row">
+          <button class="btn" type="button" data-booking-open>Забронировать столик</button>
+        </div>
+        <ul class="contact-rows">
+          <li><a class="text-link" href="https://yandex.by/maps/org/svecha/222692517628/" target="_blank" rel="noopener">Брест, пр-т Машерова, 96 — на карте</a></li>
+          <li>Ежедневно 9:00–23:00</li>
+          <li><a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">Instagram — @svecha.brest</a></li>
+          <li><a class="text-link" href="https://yandex.by/maps/org/svecha/222692517628/menu/" target="_blank" rel="noopener">Полное меню и цены — в Яндекс.Картах</a></li>
+        </ul>
+        <p class="service-line">Можно с животными · детская комната · настольные игры · оплата картой и QR · доставка just-eat.by и Яндекс.Еда</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>ООО «Формула праздника ивент» · УНП 291915014</p>
+    </footer>
+
+    <!-- После занавеса: день закончился, страница отвечает на вопросы «после закрытия» -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Пока свеча остывает — короткие ответы</h2>
+      <dl>
+        <div class="faq-row">
+          <dt>Можно с животными?</dt>
+          <dd>Да, со всеми.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>А с детьми?</dt>
+          <dd>Детская комната, детский санузел, детское меню, детские стулья.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Как забронировать зал под компанию?</dt>
+          <dd><a class="text-link" href="#booking" data-booking-open>Оставить заявку</a> или позвонить — изолированный зал бронируется целиком под вашу компанию.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Сколько стоит квест?</dt>
+          <dd>50 рублей на всю компанию до 8 человек — детективная игра «Пропавшая картина».</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Есть доставка?</dt>
+          <dd>just-eat.by и Яндекс.Еда, ежедневно до 21:45.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Как попасть на мастер-класс?</dt>
+          <dd>Написать в директ <a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">@svecha.brest</a> — день и время выбираете сами.</dd>
+        </div>
+      </dl>
+    </section>
+
+  </div>
+</main>
+
+<!-- Бронь. Без JS это обычная секция внизу страницы (ссылка #booking);
+     booking.js поднимает её в модальное окно. Разметка одна и та же. -->
+<section class="booking" id="booking" data-booking aria-labelledby="booking-title">
+  <div class="booking-card" role="dialog" aria-modal="true" aria-labelledby="booking-title" data-booking-card>
+    <button class="booking-close" type="button" data-booking-close aria-label="Закрыть">&times;</button>
+
+    <p class="when">бронь</p>
+    <h2 id="booking-title">Оставьте столик за собой</h2>
+    <p class="booking-lede">Заявка — ещё не бронь: мы перезвоним и подтвердим время. Если удобнее голосом — <a class="text-link" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>.</p>
+
+    <form class="booking-form" data-booking-form novalidate>
+      <div class="field field-date">
+        <label for="bk-date">Дата</label>
+        <input id="bk-date" name="date" type="date" required>
+      </div>
+      <div class="field field-time">
+        <label for="bk-time">Время</label>
+        <select id="bk-time" name="time" required data-time-slots></select>
+      </div>
+      <div class="field field-guests">
+        <label for="bk-guests">Гостей</label>
+        <select id="bk-guests" name="guests" required>
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="12">больше 8 — зал целиком</option>
+        </select>
+      </div>
+      <div class="field field-occasion">
+        <label for="bk-occasion">Повод</label>
+        <select id="bk-occasion" name="occasion">
+          <option value="">Просто посидеть</option>
+          <option value="birthday">День рождения</option>
+          <option value="date">Свидание, столик при свечах</option>
+          <option value="company">Компанией, изолированный зал</option>
+          <option value="quest">Квест «Пропавшая картина»</option>
+          <option value="workshop">Мастер-класс по свечам</option>
+        </select>
+      </div>
+      <div class="field field-name">
+        <label for="bk-name">Как вас зовут</label>
+        <input id="bk-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field field-phone">
+        <label for="bk-phone">Телефон</label>
+        <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 __ ___-__-__" required>
+      </div>
+      <div class="field field-comment">
+        <label for="bk-comment">Что нам знать заранее <span class="field-opt">— по желанию</span></label>
+        <textarea id="bk-comment" name="comment" rows="2" placeholder="Детский стул, торт с собой, место у окна…"></textarea>
+      </div>
+
+      <p class="booking-error" data-booking-error hidden></p>
+
+      <div class="booking-actions">
+        <button class="btn" type="submit" data-booking-submit>Отправить заявку</button>
+        <span class="booking-note">Ежедневно 9:00–23:00 · пр-т Машерова, 96</span>
+      </div>
+      <noscript><p class="booking-note">Форма отправляется скриптом. Если он отключён — позвоните: +375 29 829-12-91.</p></noscript>
+    </form>
+
+    <div class="booking-done" data-booking-done hidden>
+      <h3>Заявка принята</h3>
+      <p data-booking-summary></p>
+      <p class="booking-note">Мы перезвоним, чтобы подтвердить. Если срочно — <a class="text-link" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>.</p>
+      <button class="btn-ghost" type="button" data-booking-close>Закрыть</button>
+    </div>
+  </div>
+</section>
+
+<!-- Библиотеки самохостятся: gsap@3.13.0, ScrollTrigger@3.13.0, lenis@1.3.26 (jsdelivr) -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="config.js?v=1"></script>
+<script src="store.js?v=1"></script>
+<script src="booking.js?v=1"></script>
+<script src="main.js?v=17"></script>
+</body>
+</html>

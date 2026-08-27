@@ -1,0 +1,6 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:White_candle_seamless_loop.gif",
+  "license": "CC0",
+  "processing": "кроп пламени 180x214, градиент-маска краёв, ключ по зелёному каналу (порог 55), тёплая гамма (r1.38/g1.1/b0.76), VP9 yuva420p, ~77 KB, 8 s луп",
+  "date": "2026-08-26"
+}

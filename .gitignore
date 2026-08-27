@@ -1,0 +1,14 @@
+# служебное состояние инструментов
+.impeccable/
+.claude/settings.local.json
+
+# ключи и локальные настройки — config.js в репозитории пустой (demo-режим),
+# боевые ключи Supabase подставляются на хостинге
+config.local.js
+
+# мусор ОС и редакторов
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+.idea/

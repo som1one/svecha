@@ -1,0 +1,7 @@
+{
+  "placeholder": true,
+  "generator": "Pillow (программный временный ассет)",
+  "date": "2026-08-24",
+  "note": "внешний язык пламени",
+  "replace": "перегенерировать gpt-image-2 по промптам из genassets.mjs при рабочем ключе"
+}

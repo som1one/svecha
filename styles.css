@@ -1,0 +1,723 @@
+/* ============================================================
+   «Свеча» · v5 «Пергамент и пламя»
+   Референс: Amrit Palace (styles.refero.design/style/b753dfda…)
+   Канва-пергамент, тёплый чёрный, один шафрановый акцент;
+   Prata капсом — шёпот-сериф, Golos Text — структура и текст;
+   радиус 0 (3px только у контролов), hairline-линейки, ни одной тени.
+   Контраст промерен: onyx/parchment 8.7:1 · espresso/parchment 5.0:1 ·
+   parchment/midnight 9.4:1 · muted/midnight 6.7:1 · saffron/midnight 5.9:1 ·
+   onyx/saffron 5.5:1. Шафран на пергаменте — только декор, никогда текст.
+   ============================================================ */
+
+:root{
+  --parchment:#D8CBB8;   /* канва и карточки */
+  --linen:#CBBEA9;       /* тональный сдвиг поверх пергамента */
+  --stone:#B6AB9C;       /* hairline-линейки светлых поверхностей */
+  --espresso:#55504A;    /* вторичный текст на пергаменте (5.0:1) */
+  --onyx:#2C2C2C;        /* основной текст, тёмная заливка контролов */
+  --midnight:#292622;    /* тёмные форзацы */
+  --saffron:#D49653;     /* единственный хроматический акцент */
+
+  --fg-dark:#D8CBB8;         /* текст на тёмном */
+  --fg-dark-soft:#C6BAA5;    /* лид на тёмном (8:1) */
+  --muted-dark:#B6AB9C;      /* подписи на тёмном (6.7:1) */
+  --cream-hi:#F2EADB;        /* ховер-вспышка на тёмном (вместо шафрана) */
+  --line-dark:rgba(216,203,184,.22);
+
+  --font-display:'Prata',Georgia,'Times New Roman',serif;
+  --font-body:'Golos Text','Segoe UI',system-ui,sans-serif;
+
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --wrap:1440px;
+  --gutter:clamp(20px,4.5vw,72px);
+}
+
+/* ── база ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font:400 1.125rem/1.6 var(--font-body);
+  color:var(--onyx);
+  background:var(--midnight); /* грунт за форзацами; светлые секции красятся сами */
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,video{max-width:100%;display:block}
+[hidden]{display:none!important}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--saffron);color:var(--midnight)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+
+.skip-link{
+  position:absolute;left:16px;top:-48px;z-index:100;
+  background:var(--onyx);color:var(--parchment);
+  padding:10px 16px;font-size:14px;text-decoration:none;border-radius:3px;
+  transition:top .2s var(--ease);
+}
+.skip-link:focus{top:12px}
+
+/* подписи-капс: служебный голос страницы */
+.label{
+  font-size:13px;font-weight:600;line-height:1.3;
+  text-transform:uppercase;letter-spacing:.05em;
+}
+/* на тёмном лейблы тихие: шафран на midnight желтит (правка владельца 26.08) */
+.label-accent{color:var(--muted-dark)}
+.label-espresso{color:var(--espresso)}
+
+/* заголовки: Prata строчными — мягкий редакционный голос (правка владельца 26.08:
+   «очень большой, сделай мягче»); капс остаётся подписям, кнопкам и сабзаголовкам */
+h1,h2,h3{font-weight:400}
+h2{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,3.8vw,3.55rem);
+  line-height:1.15;letter-spacing:-.012em;
+  max-width:24ch;
+}
+
+.text-link{
+  color:inherit;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:4px;text-decoration-color:currentColor;
+  transition:color .35s var(--ease),text-decoration-color .35s var(--ease);
+}
+.act-light .text-link:hover{color:#000}
+.act-dark .text-link:hover,.hero .text-link:hover{color:var(--cream-hi)}
+
+/* ── кнопки: только ghost и чернильная, без хроматических заливок ── */
+.btn{
+  --b-fg:var(--fg-dark);--b-line:rgba(216,203,184,.55);
+  --b-hfg:var(--midnight);--b-hbg:var(--parchment);
+  display:inline-block;
+  padding:16px 26px;border-radius:3px;
+  border:1px solid var(--b-line);
+  background:transparent;color:var(--b-fg);
+  font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  cursor:pointer;text-align:center;text-decoration:none;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+}
+.btn:hover{background:var(--b-hbg);color:var(--b-hfg);border-color:var(--b-hbg)}
+.act-light .btn,.topbar.is-solid .btn,.booking .btn{
+  --b-fg:var(--onyx);--b-line:var(--onyx);
+  --b-hfg:var(--parchment);--b-hbg:var(--onyx);
+}
+.btn-sm{padding:10px 16px}
+.btn-solid{background:var(--onyx);color:var(--parchment);border-color:var(--onyx)}
+.btn-solid:hover{background:#181816;border-color:#181816;color:var(--parchment)}
+.btn-ghost-sm{
+  display:inline-block;margin-top:20px;padding:10px 18px;border-radius:3px;
+  border:1px solid var(--onyx);background:none;color:var(--onyx);
+  font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;
+  transition:background .35s var(--ease),color .35s var(--ease);
+}
+.btn-ghost-sm:hover{background:var(--onyx);color:var(--parchment)}
+
+.tel-link{
+  font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--fg-dark);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;
+  transition:color .35s var(--ease);
+}
+.tel-link:hover{color:var(--cream-hi)}
+
+/* ── шапка: плавает над форзацем, на пергаменте набирает грунт ── */
+.topbar{
+  position:absolute;top:0;left:0;right:0;z-index:40;
+  color:var(--fg-dark);
+  transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+  border-bottom:1px solid transparent;
+}
+html.js .topbar{position:fixed}
+.topbar.is-solid{background:var(--parchment);color:var(--onyx);border-bottom-color:var(--stone)}
+.topbar-inner{
+  max-width:var(--wrap);margin-inline:auto;padding:16px var(--gutter);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.brand-name{
+  font-family:var(--font-display);font-size:21px;line-height:1;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.brand-sub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+.topbar-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.topbar-link{
+  font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:none;
+  transition:color .35s var(--ease);
+}
+.topbar-link:hover{color:var(--cream-hi)}
+.topbar.is-solid .topbar-link:hover{color:#000}
+.topbar-tel{
+  font-size:13.5px;font-weight:600;letter-spacing:.02em;text-decoration:none;
+  transition:color .35s var(--ease);
+}
+.topbar-tel:hover{color:var(--cream-hi)}
+.topbar.is-solid .topbar-tel:hover{color:#000}
+
+/* ── форзац I: полноэкранная сцена (образец — Basilico) ── */
+.hero{position:relative;background:var(--midnight);color:var(--fg-dark);overflow:clip}
+.hero-scene{position:absolute;inset:0;pointer-events:none}
+/* фото-фон: главный огонь в правой трети кадра; медленный дрейф —
+   единственное живое в «печатном» герое (transform-only, гаснет в тихом режиме) */
+.hero-photo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:65% 42%;
+  transform-origin:65% 42%;
+  animation:hero-ignite 1.6s var(--ease) .15s backwards,
+            photo-drift 38s ease-in-out 2s infinite alternate;
+}
+@keyframes photo-drift{to{transform:scale(1.05)}}
+
+/* вуаль: слева — почти сплошной midnight под текстом, справа кадр лишь притемнён;
+   сверху и снизу лёгкое виньетирование */
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,
+      rgba(41,38,34,.97) 0%,
+      rgba(41,38,34,.92) 32%,
+      rgba(41,38,34,.62) 58%,
+      rgba(41,38,34,.24) 80%,
+      rgba(41,38,34,.44) 100%),
+    linear-gradient(180deg, rgba(41,38,34,.5) 0%, transparent 20%),
+    linear-gradient(0deg, rgba(41,38,34,.62) 0%, transparent 28%);
+}
+
+.hero-inner{
+  position:relative;z-index:1;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:clamp(96px,13vh,150px);
+  padding-bottom:clamp(48px,8vh,90px);
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,4.6vw,4.35rem);
+  line-height:1.08;letter-spacing:-.015em;
+  margin-bottom:clamp(18px,2.6vh,28px);
+}
+.hero-lede{
+  font-size:clamp(1.125rem,1.5vw,1.28rem);line-height:1.6;
+  color:var(--fg-dark-soft);max-width:34rem;
+  margin-bottom:clamp(26px,4vh,42px);
+}
+.hero-actions{display:flex;align-items:center;gap:clamp(14px,1.8vw,22px);flex-wrap:wrap;margin-bottom:20px}
+.btn-primary{background:var(--parchment);color:var(--midnight);border-color:var(--parchment)}
+.btn-primary:hover{background:transparent;color:var(--parchment);border-color:rgba(216,203,184,.55)}
+.hero-meta-line{font-size:15px;color:var(--muted-dark)}
+.hero-meta-line .text-link{color:inherit}
+
+@keyframes hero-ignite{from{opacity:0}}
+
+/* тихий подъём строк при загрузке; backwards-fill: финал = состояние по умолчанию */
+[data-rise]{animation:rise .85s var(--ease) backwards}
+[data-rise="1"]{animation-delay:.1s}
+[data-rise="2"]{animation-delay:.22s}
+[data-rise="3"]{animation-delay:.36s}
+[data-rise="4"]{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* ── акты ── */
+.act-dark{background:var(--midnight);color:var(--fg-dark);padding-block:clamp(88px,13vh,156px)}
+.act-light{background:var(--parchment);color:var(--onyx);padding-block:clamp(88px,13vh,156px)}
+.evening{padding-top:clamp(48px,8vh,96px)}
+
+
+.sect-head .label{display:block;margin-bottom:clamp(20px,3vh,32px)}
+.sect-cols{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:clamp(24px,4vw,72px);align-items:end;
+}
+.sect-lede{font-size:1.125rem;line-height:1.6;max-width:34rem;padding-bottom:6px}
+.act-dark .sect-lede{color:var(--fg-dark-soft)}
+.act-light .sect-lede{color:var(--espresso)}
+
+/* ── вечер: строки-поводы ── */
+.occasions{margin-top:clamp(44px,7vh,80px)}
+.occasion{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:clamp(18px,3.5vw,48px);
+  width:100%;text-align:left;
+  padding:clamp(20px,3.2vh,30px) clamp(4px,1vw,16px);
+  background:none;border:0;border-top:1px solid var(--line-dark);
+  cursor:pointer;
+  transition:background-color .35s var(--ease);
+}
+.occasion:last-child{border-bottom:1px solid var(--line-dark)}
+.occasion:hover{background-color:rgba(216,203,184,.05)}
+.oc-num{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--muted-dark)}
+.oc-title{
+  display:block;
+  font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.25rem);
+  line-height:1.12;letter-spacing:-.01em;text-transform:uppercase;
+  color:var(--fg-dark);
+}
+.oc-note{display:block;margin-top:8px;font-size:1rem;line-height:1.5;color:var(--muted-dark);max-width:34rem}
+.oc-go{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted-dark);white-space:nowrap;
+  transition:color .35s var(--ease);
+}
+.oc-go svg{transition:transform .35s var(--ease)}
+.occasion:hover .oc-go{color:var(--cream-hi)}
+.occasion:hover .oc-go svg{transform:translateX(6px)}
+
+/* ── марки́за: единственное протяжённое движение ── */
+.marquee{overflow:hidden;background:var(--parchment);border-block:1px solid var(--stone)}
+.marquee-track{display:flex;width:max-content;animation:mq-roll 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-seq{display:flex;align-items:center;flex:none;padding-block:17px}
+.mq-item{
+  display:flex;align-items:center;white-space:nowrap;
+  font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--espresso);
+}
+.mq-item::after{
+  content:'';display:block;width:4px;height:4px;margin-inline:30px;
+  border-radius:50%;background:var(--espresso);
+}
+@keyframes mq-roll{to{transform:translateX(-50%)}}
+
+/* ── меню: печатный разворот траттории — группы в двух колонках на линейках ── */
+.menu-cols{
+  margin-top:clamp(40px,6vh,72px);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0 clamp(48px,6vw,110px);
+  align-items:start;
+}
+
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center}
+.mi-body{min-width:0}
+/* плейсхолдер фото блюда (только в плотном списке меню): острая ячейка
+   в тоне linen, тонкий знак; реальный снимок кладётся внутрь как <img> */
+.mi-photo{
+  display:block;width:76px;aspect-ratio:1/1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%238A8072' stroke-width='1.2'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='16' cy='16' r='6.2'/%3E%3C/svg%3E") center/26px no-repeat,
+    var(--linen);
+  border:1px solid var(--stone);
+  overflow:hidden;flex:none;
+}
+.mi-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mi-head{display:flex;align-items:baseline;gap:12px}
+.mi-name{font-weight:600;font-size:1.055rem;line-height:1.35}
+.mi-dots{flex:1;min-width:26px;border-bottom:1px dotted var(--stone);transform:translateY(-4px)}
+.mi-price{font-weight:600;font-size:1.055rem;white-space:nowrap}
+.mi-desc{margin-top:5px;font-size:16px;line-height:1.5;color:var(--espresso);max-width:30rem}
+
+.menu-group{border-top:1px solid var(--stone);padding-block:clamp(22px,3.2vh,34px)}
+.mg-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.mg-head h3{
+  font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.6rem);
+  line-height:1.1;text-transform:uppercase;letter-spacing:-.01em;
+}
+.mg-note{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--espresso)}
+.mg-list .mi{padding-block:10px}
+
+.menu-foot{margin-top:clamp(10px,2vh,18px);border-top:1px solid var(--stone);padding-top:22px;font-size:1rem}
+
+/* ── день: редакционный разворот — кофейный кадр слева, плотный столбец фактов справа.
+   Кадр тянется ровно на высоту столбца (обрезается object-fit) — колонки всегда
+   заканчиваются вместе, «хвоста» пустоты не бывает ── */
+.day-layout{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(36px,5vw,96px);align-items:stretch;
+}
+.day-media{display:flex;flex-direction:column;min-width:0}
+.day-media img{
+  display:block;width:100%;flex:1;min-height:320px;
+  object-fit:cover;object-position:center;
+  border:1px solid var(--stone);
+}
+.day-caption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--espresso)}
+
+.day-content .label{display:block;margin-bottom:clamp(20px,3vh,30px)}
+.day-content h2{margin-bottom:clamp(16px,2.5vh,24px)}
+.day-content .sect-lede{margin-bottom:clamp(28px,4.5vh,46px)}
+
+.day-feat{border-top:1px solid var(--stone);padding-block:clamp(16px,2.6vh,24px)}
+.day-feat:last-child{border-bottom:1px solid var(--stone)}
+.day-feat h3{
+  font-family:var(--font-display);
+  font-size:clamp(1.25rem,1.75vw,1.5rem);
+  line-height:1.2;letter-spacing:-.01em;
+  margin-bottom:6px;
+}
+.day-feat p{color:var(--espresso);font-size:17px;line-height:1.55;max-width:40rem}
+
+/* ── контакты: ведомость «подпись → значение» ── */
+.sect-cols-cta{align-items:end}
+.head-cta{justify-self:end;padding-bottom:6px}
+
+.contact-rows{margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--line-dark)}
+.c-row{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(16px,3vw,48px);align-items:baseline;
+  padding-block:clamp(18px,2.8vh,26px);
+  border-bottom:1px solid var(--line-dark);
+}
+.c-row dt{color:var(--muted-dark)}
+.contact-tel{
+  display:inline-block;font-family:var(--font-display);
+  font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.01em;
+  color:var(--fg-dark);text-decoration:none;
+  transition:color .35s var(--ease);
+}
+.contact-tel:hover{color:var(--cream-hi)}
+.c-hours{
+  font-family:var(--font-display);
+  font-size:clamp(1.4rem,2.2vw,1.85rem);line-height:1.1;letter-spacing:-.01em;
+  color:var(--fg-dark);
+}
+.c-strong{font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--fg-dark)}
+.c-sub{
+  font-family:var(--font-body);font-size:15px;letter-spacing:0;
+  color:var(--muted-dark);margin-left:14px;white-space:nowrap;
+}
+.c-meta{font-size:15px;line-height:1.7;color:var(--muted-dark);max-width:52ch}
+
+/* ── вопросы: тихий светлый блок после финала ── */
+.section-faq{padding-block:clamp(72px,10vh,120px)}
+.faq-title{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.faq-list{margin-top:clamp(32px,5vh,52px);border-top:1px solid var(--stone)}
+.faq-row{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(16px,3vw,48px);
+  padding-block:18px;border-bottom:1px solid var(--stone);
+}
+.faq-row dt{font-weight:600;color:var(--onyx)}
+.faq-row dd{color:var(--espresso)}
+
+/* ── футер: отдельная тёмная полоса ── */
+.site-footer{background:var(--midnight);padding-block:24px}
+.site-footer .label{color:var(--muted-dark);letter-spacing:.04em}
+
+/* ── бронь: без JS — секция в потоке, с JS — модалка ── */
+.booking{
+  background:var(--parchment);color:var(--onyx);
+  border-top:1px solid var(--stone);
+  padding:clamp(56px,9vh,110px) var(--gutter);
+}
+.booking-card{position:relative;max-width:760px;margin-inline:auto;background:var(--parchment)}
+html.has-booking .booking{
+  position:fixed;inset:0;z-index:60;display:none;
+  background:rgba(35,31,27,.86);
+  border:0;padding:clamp(16px,3vh,40px);overflow:auto;
+}
+html.has-booking .booking.is-open{display:grid;place-items:center}
+html.has-booking .booking-card{border:1px solid var(--stone);padding:clamp(32px,5vw,60px);width:100%}
+body.booking-open{overflow:hidden}
+
+.booking-close{
+  position:absolute;top:14px;right:14px;display:none;
+  width:44px;height:44px;border:0;background:none;cursor:pointer;
+  font-size:30px;font-weight:300;line-height:1;color:var(--espresso);
+  transition:color .35s var(--ease);
+}
+.booking-close:hover{color:var(--onyx)}
+html.has-booking .booking-close{display:block}
+
+.booking-eyebrow{display:block;margin-bottom:16px}
+.booking h2{font-size:clamp(2rem,3.6vw,2.75rem);max-width:none}
+.booking-lede{
+  margin-top:14px;color:var(--espresso);max-width:36rem;
+  padding-bottom:clamp(20px,3vh,28px);border-bottom:1px solid var(--stone);
+}
+
+/* анкета: подчёркнутые поля на линейках — печатный язык страницы, не «формы» */
+.booking-form{margin-top:clamp(24px,3.5vh,34px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vh,30px) clamp(24px,3vw,40px)}
+.field label{
+  display:block;margin-bottom:6px;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--espresso);
+}
+.field-opt{text-transform:none;letter-spacing:0;font-weight:500}
+.field-comment{grid-column:1/-1}
+.booking-form input,.booking-form select,.booking-form textarea{
+  width:100%;
+  background:transparent;
+  border:0;border-bottom:1px solid var(--stone);border-radius:0;
+  padding:9px 0 11px;
+  font:400 1.08rem/1.4 var(--font-body);color:var(--onyx);
+  transition:border-color .35s var(--ease);
+}
+.booking-form ::placeholder{color:#8A8072;opacity:1}
+.booking-form select{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%2355504A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 2px center;
+  padding-right:24px;cursor:pointer;
+}
+.booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{
+  outline:none;border-bottom-color:var(--onyx);
+}
+
+/* дата: сегменты и иконка в палитре, не системный синий */
+.booking-form input[type="date"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2355504A' stroke-width='1.3'%3E%3Crect x='1.7' y='2.7' width='12.6' height='11.6'/%3E%3Cpath d='M1.7 6.2h12.6M5 1.2v3M11 1.2v3'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 2px center;background-size:16px;
+  padding-right:28px;
+}
+.booking-form input[type="date"]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+/* внутренний редактор даты на 2px выше обычной строки ввода, и в форме на
+   линейках это видно: подчёркивание «Даты» не совпадало с соседним «Временем».
+   Снимаем по пикселю сверху и снизу — высота сходится, текст остаётся по центру */
+.booking-form input[type="date"]{padding-block:8px 10px}
+.booking-form input[type="date"]::-webkit-datetime-edit-day-field:focus,
+.booking-form input[type="date"]::-webkit-datetime-edit-month-field:focus,
+.booking-form input[type="date"]::-webkit-datetime-edit-year-field:focus{
+  background:var(--onyx);color:var(--parchment);border-radius:0;
+}
+
+/* выпадающий список: пергамент вместо системного белого.
+   Фолбэк — перекраска опций; где поддержан base-select — полный контроль пикера */
+.booking-form option{background:var(--parchment);color:var(--onyx)}
+@supports (appearance:base-select){
+  .booking-form select{appearance:base-select}
+  .booking-form select::picker-icon{display:none}
+  .booking-form select::picker(select){
+    appearance:base-select;
+    background:var(--parchment);
+    border:1px solid var(--stone);border-radius:0;
+    padding:4px 0;margin-top:6px;
+    box-shadow:none;
+  }
+  .booking-form option{
+    padding:10px 16px;
+    font:400 1rem/1.4 var(--font-body);
+    background:var(--parchment);color:var(--onyx);
+    transition:background-color .2s var(--ease);
+  }
+  .booking-form option:hover,.booking-form option:focus{background:var(--linen)}
+  .booking-form option:checked{font-weight:600}
+  .booking-form option::checkmark{display:none}
+}
+.booking-form textarea{resize:vertical;min-height:56px}
+.booking-error{grid-column:1/-1;color:#7A2E1C;font-weight:500}
+.booking-actions{
+  grid-column:1/-1;display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  margin-top:6px;padding-top:clamp(20px,3vh,28px);border-top:1px solid var(--stone);
+}
+.booking-note{font-size:14px;color:var(--espresso)}
+
+/* экран «принято»: та же архитектура, что у анкеты — шапка, линейка, строки,
+   действие. Строки повторяют подписи полей, поэтому читаются как заполненный
+   бланк: видно, что именно ушло в заявку */
+.done-rows{margin-top:clamp(22px,3.2vh,32px)}
+.done-row{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);
+  gap:clamp(14px,2.5vw,36px);align-items:baseline;
+  padding-block:clamp(12px,1.7vh,16px);
+  border-bottom:1px solid var(--stone);
+}
+.done-row:last-child{border-bottom:0}
+.done-row dt{
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--espresso);
+}
+.done-row dd{font-size:1.08rem;line-height:1.4;color:var(--onyx)}
+.done-row dd.done-lead{
+  font-family:var(--font-display);
+  font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.2;letter-spacing:-.01em;
+}
+
+/* ── свой пикер вместо системного списка ──
+   у нативного <select> раскрытый список рисует ОС: белая плашка, чужой шрифт
+   и системная полоса прокрутки поверх пергамента. Нативный остаётся в разметке
+   (display:none всё так же отправляется с формой) — без JS видно именно его */
+.pick{position:relative}
+.pick-native{display:none}
+.pick-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:transparent;border:0;border-bottom:1px solid var(--stone);border-radius:0;
+  padding:9px 0 11px;
+  font:400 1.08rem/1.4 var(--font-body);color:var(--onyx);text-align:left;
+  cursor:pointer;transition:border-color .35s var(--ease);
+}
+.pick-btn:focus-visible{outline:none;border-bottom-color:var(--onyx)}
+.pick-chev{flex:none;color:var(--espresso);transition:transform .3s var(--ease)}
+.pick.is-open .pick-btn{border-bottom-color:var(--onyx)}
+.pick.is-open .pick-chev{transform:rotate(180deg)}
+
+/* раскрытый список — не всплывашка ОС, а печатная врезка: сплошной пергамент,
+   чёткая линейка по краю, нулевой радиус, без тени */
+.pick-panel{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;
+  max-height:min(44vh,296px);overflow-y:auto;overscroll-behavior:contain;
+  padding:4px 0;
+  background:var(--parchment);border:1px solid var(--onyx);
+  scrollbar-width:thin;scrollbar-color:var(--stone) transparent;
+}
+.pick.is-up .pick-panel{top:auto;bottom:calc(100% + 6px)}
+.pick-panel::-webkit-scrollbar{width:11px}
+.pick-panel::-webkit-scrollbar-track{background:transparent}
+.pick-panel::-webkit-scrollbar-thumb{
+  background:var(--stone);border:4px solid var(--parchment);background-clip:padding-box;
+}
+.pick-panel::-webkit-scrollbar-thumb:hover{background:var(--espresso);background-clip:padding-box}
+.pick-opt{
+  padding:11px 18px;font-size:1rem;line-height:1.35;color:var(--onyx);cursor:pointer;
+  transition:background-color .18s var(--ease);
+}
+.pick-opt:hover,.pick-opt.is-active{background:var(--linen)}
+.pick-opt[aria-selected="true"]{font-weight:600}
+
+/* телефон не должен рваться по дефису на узком экране */
+a[href^="tel:"]{white-space:nowrap}
+
+/* ── проявления по скроллу: только при html.reveal-on (ставит JS) ── */
+html.reveal-on [data-reveal]{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease),background-color .35s var(--ease);
+  transition-delay:var(--rd,0s),var(--rd,0s),0s; /* задержка каскада не трогает hover-фон */
+}
+html.reveal-on [data-reveal].is-in{opacity:1;transform:none}
+
+/* ── адаптив ── */
+@media (max-width:1120px){
+  .day-layout{grid-template-columns:1fr;gap:clamp(28px,5vh,44px)}
+  .day-media{max-width:560px}
+  .day-media img{flex:none;min-height:0;height:auto;aspect-ratio:3/2}
+}
+
+@media (max-width:880px){
+  .sect-cols{grid-template-columns:1fr;gap:18px}
+  .sect-lede{padding-bottom:0;max-width:40rem}
+  .head-cta{justify-self:start;padding-bottom:0}
+  .faq-row{grid-template-columns:1fr;gap:6px}
+  .c-row{grid-template-columns:1fr;gap:8px}
+  .c-sub{display:block;margin-left:0;margin-top:6px;white-space:normal}
+  .menu-cols{grid-template-columns:1fr;gap:0}
+}
+
+@media (max-width:760px){
+  html{scroll-padding-top:64px}
+  .topbar-link{display:none}
+  .topbar-inner{padding-block:12px}
+
+  /* шапка на телефоне — тёмный колонтитул: пергаментный грунт над тёмными
+     форзацами читался как чужая плашка, поэтому полоса всегда midnight */
+  .topbar.is-solid{background:var(--midnight);color:var(--fg-dark);border-bottom-color:var(--line-dark)}
+  .topbar.is-solid .btn{
+    --b-fg:var(--fg-dark);--b-line:rgba(216,203,184,.55);
+    --b-hfg:var(--midnight);--b-hbg:var(--parchment);
+  }
+  .topbar.is-solid .topbar-tel:hover{color:var(--cream-hi)}
+
+  /* акты плотнее: 105px воздуха на экране в 844px — это пустая прокрутка */
+  .act-dark,.act-light{padding-block:clamp(64px,9vh,90px)}
+  .evening{padding-top:clamp(40px,6vh,64px)}
+  .section-faq{padding-block:clamp(56px,8vh,78px)}
+  .sect-head .label{margin-bottom:18px}
+
+  /* сцена по-мобильному: кадр берёт пламя целиком (при 60% огонь резался
+     правым краем окна), текст прижат вниз под почти сплошную вуаль */
+  .hero-inner{
+    justify-content:flex-end;
+    padding-top:clamp(76px,10vh,96px);
+    padding-bottom:calc(clamp(30px,5vh,46px) + env(safe-area-inset-bottom,0px));
+  }
+  .hero-photo{object-position:70% 50%;transform-origin:70% 50%}
+  .hero-overlay{
+    background:
+      linear-gradient(0deg,
+        rgba(41,38,34,.975) 0%,
+        rgba(41,38,34,.95) 40%,
+        rgba(41,38,34,.84) 56%,
+        rgba(41,38,34,.44) 78%,
+        rgba(41,38,34,.3) 100%),
+      linear-gradient(180deg, rgba(41,38,34,.62) 0%, transparent 16%);
+  }
+  .hero-title{font-size:clamp(2.35rem,9.6vw,3.2rem);line-height:1.04;letter-spacing:-.02em}
+  .hero-lede{line-height:1.5;margin-bottom:clamp(22px,3.4vh,32px)}
+  .hero-actions{margin-bottom:0}   /* строки-подвала под кнопкой больше нет */
+
+  /* строку часов/адреса/телефона на телефоне не показываем: под кнопкой она
+     читалась подвалом, приклеенным к сцене, а те же часы, адрес и телефон
+     полностью лежат в «Контактах» — в кадре она только съедала пламя */
+  .hero-meta-line{display:none}
+
+  /* строки-поводы: блок вместо сетки — номер сверху, подпись и CTA во всю
+     ширину (в сетке номер повисал по центру, а CTA уезжала под текст) */
+  .occasion{display:block;padding:clamp(20px,2.8vh,26px) 0}
+  .oc-main{display:block}
+  .oc-num{display:block;margin-bottom:11px}
+  .oc-title{font-size:1.4rem;line-height:1.16;letter-spacing:0}
+  .oc-note{margin-top:9px;font-size:1rem}
+  .oc-go{width:100%;margin-top:16px;justify-content:space-between}
+  .occasions{margin-top:clamp(32px,5vh,48px)}
+
+  .day-media{max-width:none}
+
+  .booking-form{grid-template-columns:1fr}
+  /* карточка на телефоне во весь экран: короткий экран «принято» иначе
+     прижимался к верху, а под ним оставалось полполотна пустого пергамента */
+  html.has-booking .booking-card{display:flex;flex-direction:column}
+  html.has-booking .booking-card.is-done{justify-content:center}
+  html.has-booking .booking{padding:0}
+  html.has-booking .booking.is-open{place-items:stretch}
+  html.has-booking .booking-card{width:100%;min-height:100%;border:0;padding:60px 20px calc(40px + env(safe-area-inset-bottom,0px))}
+  .booking-close{top:12px;right:12px}
+}
+
+@media (max-width:520px){
+  .topbar-tel{display:none}
+  .topbar-inner{padding-inline:16px}
+  .brand-name{font-size:18px}
+  .brand-sub{font-size:10px}
+  .btn-sm{padding:9px 12px;font-size:12px}
+
+  /* кнопка по ширине слова, а не плашка во весь экран: сплошной пергамент
+     на все 335px был самым светлым пятном кадра и перекрикивал пламя.
+     «Смотреть меню» — тихая строка, а не второй бокс: два одинаковых
+     прямоугольника подряд читались как форма, а не как приглашение */
+  .hero-actions{gap:14px 22px}
+  .hero-actions .btn-primary{padding:15px 22px}
+  .hero-actions .btn:not(.btn-primary){
+    padding:0;border-color:transparent;background:none;
+    text-align:left;color:var(--muted-dark);
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;
+    text-decoration-color:rgba(216,203,184,.42);
+  }
+  .hero-actions .btn:not(.btn-primary):hover{background:none;color:var(--cream-hi);border-color:transparent}
+
+  .head-cta{width:100%}
+  .head-cta .btn,.booking-actions .btn{width:100%}
+
+  /* печатный список меню: строка на телефоне — flex, пустая заглушка не
+     рисуется (шестнадцать рамок забивали узкую колонку), но колонку держит */
+  .mi{display:flex;align-items:center;gap:14px}
+  /* без flex:1 тело сжимается по содержимому и цена липнет к названию вместо поля */
+  .mi-body{flex:1;min-width:0}
+  /* пустую ячейку не рисуем, но её колонку сохраняем: при display:none тело строки
+     съезжает в первую колонку сетки — левый край рвётся, а цена липнет к названию */
+  .mi-photo{width:56px}
+  .mi-photo:not(:has(img)){background:none;border:0}
+  /* имя переносится в своей колонке, цена держится у правого поля
+     на первой строке (во flex-wrap она сваливалась на отдельную строку) */
+  .mi-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:baseline}
+  .mi-dots{display:none}
+  .mi-price{margin-left:0}
+
+  /* кадр дня на телефоне вертикальнее — иначе полоска в треть экрана */
+  .day-media img{aspect-ratio:5/4}
+  .site-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (max-height:800px) and (min-width:761px){
+  .hero-inner{padding-top:84px}
+  .hero-title{font-size:clamp(2.5rem,5.8vw,4.6rem)}
+}
+
+/* ── тихий режим: страница печатная, огонь — статичный кадр ── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero-photo{animation:none;transform:none}
+  .marquee-track{animation:none!important}
+  html.reveal-on [data-reveal]{opacity:1;transform:none;transition:none}
+}

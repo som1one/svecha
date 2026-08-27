@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свеча — кафе-музей в Бресте · вечера при свечах · Машерова, 96</title>
+<meta name="description" content="Семейное кафе-музей «Свеча» в Бресте: вечера при свечах, изолированный зал под компанию, завтраки целый день от 14 р, музей свечей, квест 50 р на компанию. Ежедневно 9:00–23:00, пр-т Машерова, 96.">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Свеча — кафе-музей в Бресте">
+<meta property="og:description" content="Вечера при свечах и завтраки целый день. Музей свечей, изолированный зал, квест 50 р на компанию до 8. Ежедневно 9:00–23:00, пр-т Машерова, 96.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="theme-color" content="#292622">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c5 8 9 12 9 18a9 9 0 1 1-18 0c0-6 4-10 9-18Z' fill='%23D49653'/%3E%3Crect x='29' y='34' width='6' height='6' rx='2' fill='%232C2C2C'/%3E%3Cpath d='M20 40q12-5 24 0l-2 20q-10 4-20 0Z' fill='%23D8CBB8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=52">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Свеча",
+  "alternateName": "Семейное кафе-музей «Свеча»",
+  "address": {"@type": "PostalAddress", "streetAddress": "пр-т Машерова, 96", "addressLocality": "Брест", "addressCountry": "BY"},
+  "telephone": "+375298291291",
+  "openingHours": "Mo-Su 09:00-23:00",
+  "servesCuisine": ["европейская", "домашняя"],
+  "priceRange": "15–150 BYN",
+  "sameAs": ["https://www.instagram.com/svecha.brest/", "https://yandex.by/maps/org/svecha/222692517628/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Можно с животными?", "acceptedAnswer": {"@type": "Answer", "text": "Да, со всеми."}},
+    {"@type": "Question", "name": "А с детьми?", "acceptedAnswer": {"@type": "Answer", "text": "Детская комната, детский санузел, детское меню, детские стулья; вход доступен с коляской."}},
+    {"@type": "Question", "name": "Как забронировать зал под компанию?", "acceptedAnswer": {"@type": "Answer", "text": "Позвонить: +375 29 829-12-91. Изолированный зал бронируется целиком под вашу компанию."}},
+    {"@type": "Question", "name": "Сколько стоит квест?", "acceptedAnswer": {"@type": "Answer", "text": "50 р на всю компанию до 8 человек — детективная игра «Пропавшая картина»."}},
+    {"@type": "Question", "name": "Есть доставка?", "acceptedAnswer": {"@type": "Answer", "text": "just-eat.by и Яндекс.Еда, ежедневно до 21:45."}},
+    {"@type": "Question", "name": "Как попасть на мастер-класс?", "acceptedAnswer": {"@type": "Answer", "text": "Написать в директ @svecha.brest — день и время выбираете сами."}}
+  ]
+}
+</script>
+</head>
+<body>
+<!--
+THESIS: «Пергамент и пламя» — печатная страница ресторанной группы: восковой пергамент несёт редакционный разворот меню и дня, тёмные «форзацы» открывают и закрывают её вечером; всё на странице напечатано и неподвижно — живёт только настоящий огонь свечи.
+OWN-WORLD (по референсу Amrit Palace, styles.refero.design/style/b753dfda): канва-пергамент #D8CBB8, тёплый чёрный #292622/#2C2C2C, единственный акцент — шафран #D49653 (2–3 появления на экран); Prata капсом с тесным трекингом — шёпот-сериф заголовков, Golos Text 500/600 — навигация, подписи и текст; геометрия острая: радиус 0 везде, 3px только у кнопок и полей; глубины нет — ни одной тени, слои только тональные и hairline-линейки #B6AB9C.
+STORY: гость с телефона за секунды понимает: в Бресте есть кафе-музей, где вечером свечи зажигают по его просьбе, — и бронирует вечер звонком или заявкой; днём сюда же приходят с детьми на завтраки.
+MOTION CHARTER: страница ощущается печатным меню — без параллакса, скраба и пина. Кривая cubic-bezier(.25,.46,.45,.94); загрузка — один тихий подъём строк hero (CSS, backwards-fill: финальное состояние = состояние по умолчанию); скролл — сдержанные одноразовые проявления (IntersectionObserver, только под html.reveal-on); единственное протяжённое движение — марки́за фирменных строк (30 s linear); единственное живое — реальная съёмка пламени (webm с альфой). prefers-reduced-motion: марки́за стоит, видео скрыто (статичный кадр пламени), проявления отключены.
+FACTS: только подтверждённое фактурой docs/svecha-faktura.md; цены зала; скорость кухни не обещаем; рейтинг и чужие цитаты не показываем.
+-->
+
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="topbar" data-topbar>
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name">Свеча</span>
+      <span class="brand-sub">кафе-музей · Брест</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Навигация">
+      <a class="topbar-link" href="#evening">Вечер</a>
+      <a class="topbar-link" href="#menu">Меню</a>
+      <a class="topbar-link" href="#contacts">Контакты</a>
+      <a class="topbar-tel num" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>
+      <button class="btn btn-sm" type="button" data-booking-open>Забронировать</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Тёмный форзац I: полноэкранная сцена (по образцу Basilico) — атмосферный фон
+       под тёмной вуалью, контент слева. Читаемость текста гарантирует вуаль:
+       в текстовой зоне фон почти сплошной midnight. -->
+  <section class="hero" id="top">
+    <div class="hero-scene" aria-hidden="true">
+      <!-- фон: Commons «Candle Flames», Public domain, грейд под палитру — провенанс в assets/hero-bg.jpg.json;
+           появится кадр собственного зала — заменить src, вуаль и композиция готовы -->
+      <img class="hero-photo" src="assets/hero-bg.jpg?v=1" alt="" width="1920" height="1440" fetchpriority="high">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="wrap hero-inner">
+      <h1 class="hero-title" data-rise="1">Вечер начинается<br>со&nbsp;свечи</h1>
+      <p class="hero-lede" data-rise="2">Семейное кафе-музей в&nbsp;Бресте: завтраки целый день и&nbsp;свои десерты.</p>
+      <div class="hero-actions" data-rise="3">
+        <button class="btn btn-primary" type="button" data-booking-open>Забронировать столик</button>
+        <a class="btn" href="#menu">Смотреть меню</a>
+      </div>
+      <p class="hero-meta-line" data-rise="4"><span class="hm-where">Ежедневно <span class="num">9:00–23:00</span> · пр-т Машерова, 96</span><span class="hm-dot"> · </span><a class="text-link num" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a></p>
+    </div>
+  </section>
+
+  <!-- Вечер: поводы. Строки-линейки, каждая открывает бронь с уже выбранным поводом. -->
+  <section class="act-dark evening" id="evening">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="label label-accent">Вечер</p>
+        <div class="sect-cols">
+          <h2>Скажите, что&nbsp;повод особенный</h2>
+          <p class="sect-lede">Попросите — и&nbsp;свечи на&nbsp;вашем столе зажгут, а&nbsp;свет приглушат. Столик на&nbsp;двоих или изолированный зал целиком — бронь по&nbsp;телефону или заявкой: перезвоним и&nbsp;подтвердим время.</p>
+        </div>
+      </div>
+
+      <div class="occasions">
+        <button class="occasion" type="button" data-booking-open data-occasion="date" data-reveal data-reveal-delay="0">
+          <span class="oc-num num" aria-hidden="true">01</span>
+          <span class="oc-main">
+            <span class="oc-title">Столик при&nbsp;свечах</span>
+            <span class="oc-note">Вечер на&nbsp;двоих в&nbsp;зале с&nbsp;приглушённым светом</span>
+          </span>
+          <span class="oc-go" aria-hidden="true">Забронировать<svg width="22" height="12" viewBox="0 0 22 12" fill="none"><path d="M1 6h19m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="occasion" type="button" data-booking-open data-occasion="company" data-reveal data-reveal-delay="1">
+          <span class="oc-num num" aria-hidden="true">02</span>
+          <span class="oc-main">
+            <span class="oc-title">Изолированный зал</span>
+            <span class="oc-note">Целиком под вашу компанию до&nbsp;восьми: день рождения, девичник, игротека</span>
+          </span>
+          <span class="oc-go" aria-hidden="true">Забронировать<svg width="22" height="12" viewBox="0 0 22 12" fill="none"><path d="M1 6h19m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="occasion" type="button" data-booking-open data-occasion="quest" data-reveal data-reveal-delay="2">
+          <span class="oc-num num" aria-hidden="true">03</span>
+          <span class="oc-main">
+            <span class="oc-title">Квест «Пропавшая картина»</span>
+            <span class="oc-note">Детективная игра в&nbsp;сундуке — <span class="num">50&nbsp;р</span> на&nbsp;всю компанию, а&nbsp;не&nbsp;с&nbsp;каждого</span>
+          </span>
+          <span class="oc-go" aria-hidden="true">Забронировать<svg width="22" height="12" viewBox="0 0 22 12" fill="none"><path d="M1 6h19m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Марки́за: фирменные строки, единственное протяжённое движение страницы. Декор: всё перечисленное названо в секциях. -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-seq">
+        <span class="mq-item">Завтраки целый день</span>
+        <span class="mq-item">Десерты всегда свои</span>
+        <span class="mq-item">Кофе Manufactura</span>
+        <span class="mq-item">Музей свечей и подсвечников</span>
+        <span class="mq-item">Квест в сундуке</span>
+        <span class="mq-item">Мастер-классы по свечам</span>
+      </div>
+      <div class="marquee-seq">
+        <span class="mq-item">Завтраки целый день</span>
+        <span class="mq-item">Десерты всегда свои</span>
+        <span class="mq-item">Кофе Manufactura</span>
+        <span class="mq-item">Музей свечей и подсвечников</span>
+        <span class="mq-item">Квест в сундуке</span>
+        <span class="mq-item">Мастер-классы по свечам</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Пергамент: меню. Шафрановая карта завтраков — единственный цветной момент разворота. -->
+  <section class="act-light section-menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="label label-espresso">Меню · цены зала</p>
+        <div class="sect-cols">
+          <h2 id="menu-title">Завтрак не&nbsp;заканчивается в&nbsp;полдень</h2>
+          <p class="sect-lede">Скрэмблы, каши и&nbsp;крок-мадам подают с&nbsp;девяти утра и&nbsp;до&nbsp;вечера. Готовим с&nbsp;нуля — на&nbsp;неспешный завтрак закладывайте время. В&nbsp;доставке дороже примерно на&nbsp;треть.</p>
+        </div>
+      </div>
+
+      <!-- .mi-photo — плейсхолдер фото блюда (решение владельца 26.08): реальный снимок
+           кладётся внутрь ячейки как <img src="assets/menu/…" alt="">, стили готовы;
+           правила съёмки — assets/menu/README.md -->
+      <div class="menu-cols">
+        <div class="menu-col" data-reveal>
+          <div class="menu-group">
+            <header class="mg-head">
+              <h3>Завтраки</h3>
+              <p class="mg-note">целый день</p>
+            </header>
+            <ul class="mg-list">
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/francuzskiy.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Французский</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">21&nbsp;р</span></p>
+                  <p class="mi-desc">Скрэмбл, круассан, слабосолёная форель, гуакамоле · 350&nbsp;г</p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/angliyskiy.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Английский</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">19&nbsp;р</span></p>
+                  <p class="mi-desc">Бекон, яйца, колбаски, фасоль в&nbsp;томатном соусе, тост · 350&nbsp;г</p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/bebi-zavtrak.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Беби-завтрак</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">14&nbsp;р</span></p>
+                  <p class="mi-desc">Тост, яйцо, колбаска, овощной салат, сметана · 270&nbsp;г</p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Гречневая каша с&nbsp;курицей</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">13&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Каши на&nbsp;молоке</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">5&nbsp;р</span></p>
+                  <p class="mi-desc">Гречневая или овсяная</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu-group">
+            <header class="mg-head">
+              <h3>Кофе и&nbsp;десерты</h3>
+            </header>
+            <ul class="mg-list">
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Капучино на&nbsp;зерне Manufactura</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">5–7&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Десерты своей кондитерской</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">цена на&nbsp;месте</span></p>
+                  <p class="mi-desc">Синнабоны, эклеры, шу, творожные колечки, ягодянки, меренговый рулет — пекутся утром</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="menu-col" data-reveal data-reveal-delay="1">
+          <div class="menu-group">
+            <header class="mg-head">
+              <h3>Сэндвичи и&nbsp;тосты</h3>
+              <p class="mg-note">S&nbsp;/&nbsp;L</p>
+            </header>
+            <ul class="mg-list">
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Авокадо-тост с&nbsp;лососем</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">9&nbsp;/&nbsp;18&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/klab-sendvich.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Клаб-сэндвич с&nbsp;курицей и&nbsp;беконом</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">8&nbsp;/&nbsp;15&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/krok-madam.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Крок-мадам</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">7&nbsp;/&nbsp;14&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Утренний тост с&nbsp;ветчиной и&nbsp;яйцом</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">11&nbsp;р</span></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu-group">
+            <header class="mg-head">
+              <h3>Салаты и&nbsp;блинчики</h3>
+            </header>
+            <ul class="mg-list">
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/cezar.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Цезарь с&nbsp;курицей или лососем</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">18&nbsp;/&nbsp;22&nbsp;р</span></p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/blinchiki-sytnye.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Блинчики сытные</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">9–11&nbsp;р</span></p>
+                  <p class="mi-desc">С лососем и&nbsp;творогом · с&nbsp;ветчиной и&nbsp;сыром · с&nbsp;курицей и&nbsp;моцареллой</p>
+                </div>
+              </li>
+              <li class="mi">
+                <span class="mi-photo" aria-hidden="true"><img src="assets/menu/blinchiki-sladkie.jpg" alt="" width="228" height="228" loading="lazy"></span>
+                <div class="mi-body">
+                  <p class="mi-head"><span class="mi-name">Блинчики сладкие</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price num">7–8&nbsp;р</span></p>
+                  <p class="mi-desc">Шоколад-банан · творог · ягодный или карамельный топпинг</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- скрыто по запросу владельца 26.08; вернуть — раскомментировать
+      <p class="menu-foot" data-reveal><a class="text-link" href="https://yandex.by/maps/org/svecha/222692517628/menu/" target="_blank" rel="noopener">Полное меню и&nbsp;цены — в&nbsp;Яндекс.Картах</a></p>
+      -->
+    </div>
+  </section>
+
+  <!-- Пергамент: день. Редакционный разворот: слева кофейный кадр (Commons
+       «Cappuccinos and cake (Unsplash)», CC0 — провенанс в assets/interlude-bg.jpg.json;
+       заменить на собственный при фотосете), справа плотный столбец фактов. -->
+  <section class="act-light section-day" aria-labelledby="day-title">
+    <div class="wrap day-layout">
+      <figure class="day-media" data-reveal>
+        <img src="assets/interlude-bg.jpg?v=2" alt="Капучино с латте-артом и десерт на деревянном столе" width="1920" height="1280" decoding="async" fetchpriority="low">
+        <figcaption class="day-caption">Кофе Manufactura · десерты своей кондитерской</figcaption>
+      </figure>
+
+      <div class="day-content">
+        <p class="label label-espresso">Днём</p>
+        <h2 id="day-title">Пока варится кофе — оглянитесь</h2>
+        <p class="sect-lede">Половина зала — музей: коллекция свечей и&nbsp;подсвечников, которую можно рассматривать свободно. Вторая — про неспешный день с&nbsp;детьми, книгами и&nbsp;настольными играми.</p>
+
+        <ul class="day-feats">
+          <li class="day-feat" data-reveal data-reveal-delay="0">
+            <h3>Музей свечей и&nbsp;подсвечников</h3>
+            <p>Собрание пополняется, у&nbsp;каждого экспоната своя история — спрашивайте, расскажем.</p>
+          </li>
+          <li class="day-feat" data-reveal data-reveal-delay="1">
+            <h3>Детям</h3>
+            <p>Детская комната с&nbsp;отдельным санузлом, детское меню и&nbsp;стулья; вход доступен с&nbsp;коляской.</p>
+          </li>
+          <li class="day-feat" data-reveal data-reveal-delay="2">
+            <h3>Со всеми животными</h3>
+            <p>Приходите с&nbsp;питомцем — ограничений по&nbsp;размеру нет.</p>
+          </li>
+          <li class="day-feat" data-reveal data-reveal-delay="3">
+            <h3>Книги, игры, веранда</h3>
+            <p>Зона с&nbsp;книгами, настольные игры и&nbsp;летняя веранда.</p>
+          </li>
+          <li class="day-feat" data-reveal data-reveal-delay="4">
+            <h3>Мастер-классы по&nbsp;свечам</h3>
+            <p>Литьё свечей в&nbsp;разных техниках; день и&nbsp;время выбираете сами — запись в&nbsp;<a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">директ @svecha.brest</a>.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тёмный форзац II: контакты и тихий FAQ. -->
+  <section class="act-dark section-contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="label label-accent">Контакты</p>
+        <div class="sect-cols sect-cols-cta">
+          <h2 id="contacts-title">Ждём каждый день</h2>
+          <div class="head-cta"><button class="btn" type="button" data-booking-open>Забронировать столик</button></div>
+        </div>
+      </div>
+
+      <dl class="contact-rows" data-reveal>
+        <div class="c-row">
+          <dt class="label">Телефон</dt>
+          <dd><a class="contact-tel num" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a></dd>
+        </div>
+        <div class="c-row">
+          <dt class="label">Часы</dt>
+          <dd class="c-hours num">9:00–23:00<span class="c-sub">без выходных · кухня и&nbsp;зал</span></dd>
+        </div>
+        <div class="c-row">
+          <dt class="label">Адрес</dt>
+          <dd class="c-strong">Брест, пр-т Машерова, 96<a class="text-link c-sub" href="https://yandex.by/maps/org/svecha/222692517628/" target="_blank" rel="noopener">на карте</a></dd>
+        </div>
+        <div class="c-row">
+          <dt class="label">Инстаграм</dt>
+          <dd class="c-strong"><a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">@svecha.brest</a></dd>
+        </div>
+        <div class="c-row">
+          <dt class="label">Оплата и&nbsp;доставка</dt>
+          <dd class="c-meta">Карта, наличные, QR · just-eat.by и&nbsp;Яндекс.Еда — до&nbsp;<span class="num">21:45</span> · Парковка и&nbsp;велопарковка у&nbsp;входа</dd>
+        </div>
+      </dl>
+
+    </div>
+  </section>
+
+  <!-- Вопросы — отдельный тихий светлый блок после финала. -->
+  <section class="act-light section-faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="label label-espresso">Вопросы</p>
+        <h2 id="faq-title" class="faq-title">Коротко о&nbsp;важном</h2>
+      </div>
+      <dl class="faq-list" data-reveal>
+        <div class="faq-row">
+          <dt>Можно с&nbsp;животными?</dt>
+          <dd>Да, со&nbsp;всеми.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>А с&nbsp;детьми?</dt>
+          <dd>Детская комната, детский санузел, детское меню, детские стулья.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Как забронировать зал под компанию?</dt>
+          <dd>Позвонить — изолированный зал бронируется целиком под вашу компанию.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Сколько стоит квест?</dt>
+          <dd><span class="num">50&nbsp;р</span> на&nbsp;всю компанию до&nbsp;8&nbsp;человек — игра «Пропавшая картина».</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Есть доставка?</dt>
+          <dd>just-eat.by и&nbsp;Яндекс.Еда, ежедневно до&nbsp;<span class="num">21:45</span>.</dd>
+        </div>
+        <div class="faq-row">
+          <dt>Как попасть на&nbsp;мастер-класс?</dt>
+          <dd>Написать в&nbsp;директ <a class="text-link" href="https://www.instagram.com/svecha.brest/" target="_blank" rel="noopener">@svecha.brest</a> — день и&nbsp;время выбираете сами.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="label">ООО «Формула праздника ивент» · УНП <span class="num">291915014</span></p>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Бронь. Без JS это обычная секция внизу страницы; booking.js поднимает её в модальное окно. Разметка одна и та же. -->
+<section class="booking" id="booking" data-booking aria-labelledby="booking-title">
+  <div class="booking-card" role="dialog" aria-modal="true" aria-labelledby="booking-title" data-booking-card>
+    <button class="booking-close" type="button" data-booking-close aria-label="Закрыть">&times;</button>
+
+    <div class="booking-head" data-booking-intro>
+      <p class="label label-espresso booking-eyebrow">Бронь столика</p>
+      <h2 id="booking-title">Оставьте столик за&nbsp;собой</h2>
+      <p class="booking-lede">Заявка — ещё не&nbsp;бронь: мы перезвоним и&nbsp;подтвердим время. Если удобнее голосом — <a class="text-link" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>.</p>
+    </div>
+
+    <form class="booking-form" data-booking-form novalidate>
+      <div class="field field-date">
+        <label for="bk-date">Дата</label>
+        <input id="bk-date" name="date" type="date" required>
+      </div>
+      <div class="field field-time">
+        <label for="bk-time">Время</label>
+        <select id="bk-time" name="time" required data-time-slots></select>
+      </div>
+      <div class="field field-guests">
+        <label for="bk-guests">Гостей</label>
+        <select id="bk-guests" name="guests" required>
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="12">больше 8 — зал целиком</option>
+        </select>
+      </div>
+      <div class="field field-occasion">
+        <label for="bk-occasion">Повод</label>
+        <select id="bk-occasion" name="occasion">
+          <option value="">Просто посидеть</option>
+          <option value="birthday">День рождения</option>
+          <option value="date">Свидание, столик при свечах</option>
+          <option value="company">Компанией, изолированный зал</option>
+          <option value="quest">Квест «Пропавшая картина»</option>
+          <option value="workshop">Мастер-класс по свечам</option>
+        </select>
+      </div>
+      <div class="field field-name">
+        <label for="bk-name">Как вас зовут</label>
+        <input id="bk-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field field-phone">
+        <label for="bk-phone">Телефон</label>
+        <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 __ ___-__-__" required>
+      </div>
+      <div class="field field-comment">
+        <label for="bk-comment">Что нам знать заранее <span class="field-opt">— по&nbsp;желанию</span></label>
+        <textarea id="bk-comment" name="comment" rows="2" placeholder="Детский стул, торт с собой, место у окна…"></textarea>
+      </div>
+
+      <p class="booking-error" data-booking-error hidden></p>
+
+      <div class="booking-actions">
+        <button class="btn btn-solid" type="submit" data-booking-submit>Отправить заявку</button>
+        <span class="booking-note">Ежедневно <span class="num">9:00–23:00</span> · пр-т Машерова, 96</span>
+      </div>
+      <noscript><p class="booking-note">Форма отправляется скриптом. Если он отключён — позвоните: +375 29 829-12-91.</p></noscript>
+    </form>
+
+    <!-- экран «принято» повторяет строение анкеты (шапка → линейка → строки → действие),
+         поэтому подменяет её целиком: иначе «Оставьте столик за собой» стояло над «Заявка принята» -->
+    <div class="booking-done booking-head" data-booking-done hidden>
+      <p class="label label-espresso booking-eyebrow">Заявка принята</p>
+      <h2 id="booking-done-title">Ждём вас</h2>
+      <p class="booking-lede">Мы перезвоним, чтобы подтвердить время. Если срочно — <a class="text-link" href="tel:+375298291291">+375&nbsp;29&nbsp;829-12-91</a>.</p>
+      <dl class="done-rows" data-booking-rows></dl>
+      <div class="booking-actions">
+        <button class="btn" type="button" data-booking-close>Закрыть</button>
+        <span class="booking-note">Ежедневно <span class="num">9:00–23:00</span> · пр-т Машерова, 96</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="config.js?v=2"></script>
+<script src="store.js?v=3"></script>
+<script src="content-map.js?v=1"></script>
+<script src="cms.js?v=3"></script>
+<script src="booking.js?v=3"></script>
+<script src="main.js?v=31"></script>
+</body>
+</html>
