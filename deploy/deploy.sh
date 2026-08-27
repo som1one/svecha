@@ -34,8 +34,8 @@ for f in "${FILES[@]}"; do
 done
 
 rsync -a --delete "$SRC/assets/" "$ROOT/assets/"
-# Паспорта генерации картинок нужны только в репозитории.
-find "$ROOT/assets" -name '*.json' -delete
+# Паспорта генерации картинок и заметки к папкам нужны только в репозитории.
+find "$ROOT/assets" \( -name '*.json' -o -name '*.md' \) -delete
 
 chown -R www-data:www-data "$ROOT"
 find "$ROOT" -type d -exec chmod 755 {} +
