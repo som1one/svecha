@@ -26,6 +26,8 @@
 | `vendor/` | GSAP, ScrollTrigger, Lenis — от прежних версий, текущая страница их не грузит |
 | `archive/` | предыдущие направления вёрстки (v2–v4, «Один день») — только история |
 
+Выкладка: `deploy/deploy.sh` (запускается на сервере), хост nginx — `deploy/nginx.conf`.
+
 Документация проекта: `PRODUCT.md`, `DESIGN.md`, `SPEC.md`, `REFERENCE.md`, `docs/`, `plans/`.
 
 ## Локальный запуск
@@ -47,10 +49,16 @@ python -m http.server 8741
 
 ## Деплой
 
-Содержимое страницы выкладывается в корень сайта на хостинге:
+Прод — nginx на 186.246.10.51, копия репозитория лежит в `/srv/svecha`.
 
-```
-index.html admin.html *.css *.js content.json robots.txt sitemap.xml assets/
+```bash
+cd /srv/svecha && git pull && deploy/deploy.sh
 ```
 
-Документация, `archive/`, `db/` и `vendor/` на хостинг не нужны.
+`deploy/deploy.sh` кладёт в `/var/www/svechabrest.ariettaweb.ru` только то, что
+нужно браузеру, и перечитывает nginx. Документация, `archive/`, `db/` и `vendor/`
+остаются в репозитории. `config.js` и `content.json` на хостинге не перезаписываются:
+в первом боевые ключи Supabase, во втором — правки владельца из панели.
+
+Хост nginx — `deploy/nginx.conf` (символьная ссылка в `sites-enabled`),
+сертификат — `certbot --nginx -d svechabrest.ariettaweb.ru`.

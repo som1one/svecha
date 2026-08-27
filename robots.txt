@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Панель владельца — служебная страница, в поиске ей делать нечего.
+Disallow: /admin.html
+
+Sitemap: https://svechabrest.ariettaweb.ru/sitemap.xml
